@@ -1,0 +1,27 @@
+app.js
+
+const express = require('express');
+const app = express();
+
+app.get('/', (req, res) => {
+  res.send('Vulnerable App Running');
+});
+
+app.listen(3000, () => {
+  console.log('Server running on port 3000');
+});
+
+------------------------------------------------
+package.json
+
+{
+  "name": "vulnerable-node-app",
+  "version": "1.0.0",
+  "description": "Demo project with vulnerable dependencies",
+  "main": "app.js",
+  "dependencies": {
+    "express": "4.16.0",
+    "lodash": "4.17.15",
+    "minimist": "0.0.8"
+  }
+}

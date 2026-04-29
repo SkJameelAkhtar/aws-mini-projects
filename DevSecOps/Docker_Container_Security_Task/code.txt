@@ -1,0 +1,33 @@
+Dockerfile
+
+FROM ubuntu:latest
+
+RUN apt-get update && apt-get install -y \
+    python3 \
+    python3-pip \
+    curl
+
+COPY . /app
+WORKDIR /app
+
+CMD ["python3"]
+------------------------------------------------------
+Dockerfile - updated
+
+
+FROM python:3.11-alpine
+
+WORKDIR /app
+
+RUN apk update && apk upgrade
+
+RUN pip install --upgrade pip wheel setuptools
+
+COPY . /app
+
+RUN pip install --no-cache-dir flask
+
+RUN adduser -D appuser
+USER appuser
+
+CMD ["python3"]

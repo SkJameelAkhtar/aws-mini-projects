@@ -1,0 +1,9 @@
+secret.py
+
+import boto3
+
+client = boto3.client('secretsmanager')
+
+response = client.get_secret_value(SecretId='my-db-password')
+db_password = response['SecretString']
+#print(db_password)

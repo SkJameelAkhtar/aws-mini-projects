@@ -1,0 +1,46 @@
+dev-values.yaml
+
+replicaCount: 1
+
+image:
+  repository: nginx
+  tag: "1.21"
+
+service:
+  type: ClusterIP
+
+--------------------------
+prod-values.yaml
+
+replicaCount: 3
+
+image:
+  repository: nginx
+  tag: "1.25"
+
+service:
+  type: NodePort
+
+-----------------------------
+dev-values.yaml (modified)
+
+replicaCount: 1
+
+image:
+  repository: nginx
+  tag: "1.23"
+
+service:
+  type: ClusterIP
+
+--------------------------
+prod-values.yaml (modified)
+
+replicaCount: 5
+
+image:
+  repository: nginx
+  tag: "1.25"
+
+service:
+  type: NodePort

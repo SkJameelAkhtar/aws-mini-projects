@@ -1,0 +1,45 @@
+app.js
+
+const express = require('express');
+const app = express();
+
+app.get('/', (req, res) => {
+  res.send('Hello from EC2 Instance');
+});
+
+app.listen(3000, () => {
+  console.log('Server running on port 3000');
+});
+
+------------------------------------------------
+Dockerfile
+
+# -------- Stage 1: Build
+FROM node:18 AS builder
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm ci
+
+COPY . .
+
+# -------- Stage 2: Runtime
+FROM node:18-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm ci --omit=dev
+
+COPY --from=builder /app/app.js .
+
+EXPOSE 3000
+
+CMD ["node", "app.js"]
+--------------------------------------------------
+.dockerignore
+
+node_modules
+npm-debug.log
+Dockerfile
